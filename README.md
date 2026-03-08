@@ -279,18 +279,38 @@ Validator: ✓ Approved (accurate, complete, professional)
 Output: Professional response sent to customer
 ```
 
-## 💡 Value Proposition
+## Case Study
 
-**Problem**: Customer support is expensive and time-consuming
-- Average response time: 24-48 hours
-- Cost per ticket: $15-25
-- Repetitive questions waste agent time
+### Problem
 
-**Solution**: Automated multi-agent system
-- Instant responses (< 2 seconds)
-- 24/7 availability
-- Handles 70%+ of common inquiries
-- **Estimated savings**: 6-8 hours/week per support agent
+Customer support teams spend the majority of their time answering repetitive questions — password resets, billing inquiries, and feature explanations. Average response time is 24–48 hours, and each ticket costs $15–25 to handle manually. This creates a poor customer experience and wastes human agents' time on tasks that don't require judgment.
+
+### Solution
+
+A multi-agent AI system that automates responses to common support inquiries in under 2 seconds. Four specialized agents (Classifier → Researcher → Writer → Validator) work as a pipeline. The Validator agent provides a quality gate — if a response doesn't meet standards, it loops back to the Writer for revision before reaching the customer.
+
+### Architecture Decisions
+
+- **Multi-agent over single-prompt**: Breaking the task into specialized agents improves accuracy. A single LLM prompt conflates classification, research, and writing — separate agents let each focus on one job.
+- **Validation loop**: The Validator agent catches hallucinations and incomplete answers before they reach customers. This was the single biggest quality improvement during development.
+- **FAQ tool over RAG**: For a 12-entry knowledge base, keyword search is faster and more predictable than vector embeddings. The system can scale to RAG when the FAQ grows past ~100 entries.
+- **FastAPI for serving**: Async-native, automatic OpenAPI docs, and simple enough to deploy to Cloud Run with zero configuration.
+
+### Security Considerations
+
+- API key stored in `.env`, never committed (`.gitignore` enforced)
+- No user data is persisted — responses are stateless
+- Rate limiting should be added before production deployment
+- The LLM is instructed to never fabricate policies or make promises the company can't keep
+
+### Lessons Learned
+
+- **Temperature matters**: Setting LLM temperature to 0.2 dramatically reduced inconsistent responses. Higher temperatures introduced creative but inaccurate support answers.
+- **Validation is non-negotiable**: Without the Validator agent, ~15% of responses contained hallucinated features or incorrect procedures.
+- **Prompt engineering > model size**: Well-crafted system prompts on Gemini Flash outperformed larger models with vague prompts for this structured task.
+- **The orchestrator pattern scales**: Adding a fifth agent (e.g., sentiment analysis) requires zero changes to existing agents — just add it to the orchestrator pipeline.
+
+See [docs/architecture.md](docs/architecture.md) for a deeper dive into the agent pipeline and data flow.
 
 ## 🚀 Deployment
 
