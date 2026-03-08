@@ -1,5 +1,10 @@
 # Customer Support AI Agent System
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google%20Gemini-AI-4285F4?logo=google&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+
 A sophisticated multi-agent customer support chatbot built with Google Gemini AI for the Kaggle Agents Intensive Capstone Project.
 
 ## 🎯 Project Overview
@@ -399,14 +404,15 @@ $env:API_PORT="8001"; python api_server.py
 
 ## 🤝 Contributing
 
-This is a capstone project for the Kaggle Agents Intensive. For questions or suggestions:
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
-- GitHub Issues: [Create an issue]
-- Email: [Your email]
+## 🔒 Security
+
+See [SECURITY.md](SECURITY.md) for vulnerability reporting.
 
 ## 📄 License
 
-MIT License - feel free to use this project for learning and portfolio purposes.
+This project is licensed under the [MIT License](LICENSE).
 
 ## 🙏 Acknowledgments
 
